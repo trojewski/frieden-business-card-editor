@@ -1,0 +1,131 @@
+.card {
+  /* Canvas is 3.66" × 2.16" at 300 DPI. Type pts come from inline CSS vars. */
+  --pt: calc(300 / 72 * 1px);
+  --card-blue: #3c4d69;
+  --card-ink: #ffffff;
+  --pad-x: 10%;
+  --pad-y: 16%;
+  --name-size-pt: 16;
+  --name-leading-pt: 20;
+  --title-size-pt: 9;
+  --title-leading-pt: 14;
+  --body-size-pt: 9;
+  --body-leading-pt: 14;
+  --name-size: calc(var(--name-size-pt) * var(--pt));
+  --name-leading: calc(var(--name-leading-pt) * var(--pt));
+  --title-size: calc(var(--title-size-pt) * var(--pt));
+  --title-leading: calc(var(--title-leading-pt) * var(--pt));
+  --body-size: calc(var(--body-size-pt) * var(--pt));
+  --body-leading: calc(var(--body-leading-pt) * var(--pt));
+  /* 2" wide on the 300 DPI canvas */
+  --logo-width: 600px;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 1098px;
+  height: 648px;
+  overflow: hidden;
+  background: var(--card-blue);
+  color: var(--card-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.card * {
+  box-sizing: border-box;
+}
+
+.card-front__logo {
+  position: absolute;
+  /* Relative to Illustrator (0.5783" / 2"), nudged +2pt optically */
+  top: calc(28.915% + 2 * 300 / 72 * 1px);
+  left: 50%;
+  width: var(--logo-width);
+  height: auto;
+  display: block;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+.card-back {
+  font-family: 'Albert Sans', system-ui, sans-serif;
+}
+
+.card-back__top {
+  position: absolute;
+  top: var(--pad-y);
+  left: var(--pad-x);
+  right: var(--pad-x);
+  z-index: 1;
+}
+
+.card-back__name {
+  font-family: 'Baskervville', 'Times New Roman', serif;
+  font-size: var(--name-size);
+  font-weight: 400;
+  line-height: var(--name-leading);
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.card-back__title {
+  font-family: 'Albert Sans', system-ui, sans-serif;
+  font-size: var(--title-size);
+  font-weight: 400;
+  line-height: var(--title-leading);
+  margin: 0;
+}
+
+.card-back__body-dock {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: var(--pad-y);
+  max-height: 46%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 1;
+}
+
+.card-back__body {
+  font-family: 'Albert Sans', system-ui, sans-serif;
+  font-size: var(--body-size);
+  font-weight: 400;
+  line-height: var(--body-leading);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  max-height: 100%;
+  overflow: hidden;
+  min-height: var(--body-leading);
+}
+
+/* Editable affordances (hidden in export mode) */
+.card:not(.card--export) .editable {
+  outline: none;
+  border-radius: 2px;
+  cursor: text;
+  min-width: 2ch;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.card:not(.card--export) .editable:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.card:not(.card--export) .editable:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.card:not(.card--export) .editable.is-empty:not(:focus)::before {
+  content: attr(data-placeholder);
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+.card--export .editable {
+  outline: none;
+  cursor: default;
+}
